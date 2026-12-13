@@ -130,5 +130,23 @@ function changeLanguage(){
  });
 }
 </script>
-</body>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBzd9bZrjR_JinkfMgVTbNNxfnws9BpVKk",
+  authDomain: "gaja-alert-dambulla.firebaseapp.com",
+  projectId: "gaja-alert-dambulla",
+  storageBucket: "gaja-alert-dambulla.firebasestorage.app",
+  messagingSenderId: "880743139133",
+  appId: "1:880743139133:web:d144478658cd302cd82754"
+};
+
+const app = initializeApp(firebaseConfig);
+
+console.log("Gaja Alert Firebase Connected!");
+</script>
+
+</body> 
 </html>
