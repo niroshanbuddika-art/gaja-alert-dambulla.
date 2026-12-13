@@ -76,25 +76,41 @@ footer{text-align:center;padding:20px;color:#66776b;font-size:12px}
 
 <script>
 let lat=null,lon=null;
-function getLocation(){
- if(!navigator.geolocation){
- alert("GPS is not supported");
- return;
- }
- document.getElementById("location").textContent="GPS ලබාගනිමින්...";
- navigator.geolocation.getCurrentPosition(
- p=>{
- lat=p.coords.latitude;
- lon=p.coords.longitude;
- document.getElementById("location").textContent=
- "GPS ලබාගත්තා. ස්ථානය සාර්ථකයි.";
- },
- e=>{
- document.getElementById("location").textContent=
- "GPS ලබාගත නොහැක. Location Permission පරීක්ෂා කරන්න.";
- },{enableHighAccuracy:true,timeout:15000}
- );
+ function getLocation(){
+  if(!navigator.geolocation){
+    alert("GPS is not supported");
+    return;
+  }
+
+  document.getElementById("location").textContent =
+    "GPS ස්ථානය ලබාගනිමින්...";
+
+  navigator.geolocation.getCurrentPosition(
+    p => {
+      lat = p.coords.latitude;
+      lon = p.coords.longitude;
+
+      document.getElementById("location").textContent =
+        "GPS සාර්ථකයි. ස්ථානය ලබාගත්තා.";
+    },
+    e => {
+      let msg = "GPS දෝෂය: ";
+
+      if(e.code === 1) msg += "Location Permission ප්‍රතික්ෂේප වී ඇත.";
+      else if(e.code === 2) msg += "ස්ථානය ලබාගත නොහැක.";
+      else if(e.code === 3) msg += "කාලය ඉක්මවා ඇත. නැවත උත්සාහ කරන්න.";
+      else msg += e.message;
+
+      document.getElementById("location").textContent = msg;
+    },
+    {
+      enableHighAccuracy: false,
+      timeout: 30000,
+      maximumAge: 0
+    }
+  );
 }
+
 function report(){
  if(lat===null){
  alert("පළමුව GPS ස්ථානය ලබාගන්න.");
