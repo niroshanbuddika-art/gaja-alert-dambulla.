@@ -130,7 +130,18 @@ function changeLanguage(){
  });
 }
 </script>
-
+<h2>🐘 Gaja Alert Dambulla</h2>
+  <h3>දුරකථන අංකයෙන් ඇතුළු වන්න</h3>
+  <input id="phone-number" type="tel" placeholder="+94771234567" style="width:95%;padding:12px;margin:10px 0;">
+  <div id="recaptcha-container"></div>
+  <button id="send-otp" type="button">OTP ලබාගන්න</button>
+  <div id="otp-section" style="display:none;">
+    <input id="otp-code" type="text" placeholder="OTP අංකය ඇතුළත් කරන්න" style="width:95%;padding:12px;margin:10px 0;">
+    <button id="verify-otp" type="button">තහවුරු කරන්න</button>
+  </div>
+ div id="phone-login" style="max-width:400px;margin:25px auto;padding:20px;background:white;border-radius:12px;text-align:center;">
+  
+  <p id="login-message"></p>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
 import { getAuth, RecaptchaVerifier, signInWithPhoneNumber } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
@@ -254,17 +265,7 @@ verifyButton.addEventListener("click", async () => {
 });
 console.log("Gaja Alert Firebase Connected!");
 </script>
-<div id="phone-login" style="max-width:400px;margin:25px auto;padding:20px;background:white;border-radius:12px;text-align:center;">
-  <h2>🐘 Gaja Alert Dambulla</h2>
-  <h3>දුරකථන අංකයෙන් ඇතුළු වන්න</h3>
-  <input id="phone-number" type="tel" placeholder="+94771234567" style="width:95%;padding:12px;margin:10px 0;">
-  <div id="recaptcha-container"></div>
-  <button id="send-otp" type="button">OTP ලබාගන්න</button>
-  <div id="otp-section" style="display:none;">
-    <input id="otp-code" type="text" placeholder="OTP අංකය ඇතුළත් කරන්න" style="width:95%;padding:12px;margin:10px 0;">
-    <button id="verify-otp" type="button">තහවුරු කරන්න</button>
-  </div>
-  <p id="login-message"></p>
+
 </div>
 </body> 
 </html>
