@@ -133,7 +133,7 @@ function changeLanguage(){
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
-
+import { getAuth, RecaptchaVerifier, signInWithPhoneNumber } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
 const firebaseConfig = {
   apiKey: "AIzaSyBzd9bZrjR_JinkfMgVTbNNxfnws9BpVKk",
   authDomain: "gaja-alert-dambulla.firebaseapp.com",
