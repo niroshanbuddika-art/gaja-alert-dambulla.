@@ -144,7 +144,62 @@ const firebaseConfig = {
 };
 
 const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
 
+let confirmationResult;
+
+const sendButton = document.getElementById("send-otp");
+const verifyButton = document.getElementById("verify-otp");
+
+sendButton.addEventListener("click", async () => {
+  const phone = document.getElementById("phone-number").value.trim();
+  const message = document.getElementById("login-message");
+
+  if (!/^\+94\d{9}$/.test(phone)) {
+    message.textContent = "කරුණාකර +94 සමඟ නිවැරදි දුරකථන අංකයක් ඇතුළත් කරන්න.";
+    return;
+  }
+
+  try {
+    if (!window.phoneVerifier) {
+      window.phoneVerifier = new RecaptchaVerifier(auth, "recaptcha-container", {
+        size: "normal"
+      });
+    }
+
+    message.textContent = "OTP යවමින් පවතී...";
+
+    confirmationResult = await signInWithPhoneNumber(
+      auth, phone, window.phoneVerifier
+    );
+
+    document.getElementById("otp-section").style.display = "block";
+    message.textContent = "OTP අංකය SMS මඟින් යවා ඇත.";
+  } catch (error) {
+    message.textContent = "දෝෂයක්: " + error.message;
+    if (window.phoneVerifier) {
+      window.phoneVerifier.clear();
+      window.phoneVerifier = null;
+    }
+  }
+});
+
+verifyButton.addEventListener("click", async () => {
+  const code = document.getElementById("otp-code").value.trim();
+  const message = document.getElementById("login-message");
+
+  if (!confirmationResult || !/^\d{6}$/.test(code)) {
+    message.textContent = "නිවැරදි ඉලක්කම් 6ක OTP අංකය ඇතුළත් කරන්න.";
+    return;
+  }
+
+  try {
+    await confirmationResult.confirm(code);
+    message.textContent = "සාර්ථකව Login වුණා!";
+  } catch (error) {
+    message.textContent = "OTP තහවුරු කිරීම අසාර්ථකයි: " + error.message;
+  }
+});
 console.log("Gaja Alert Firebase Connected!");
 </script>
 
